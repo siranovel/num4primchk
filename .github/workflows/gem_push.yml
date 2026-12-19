@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: build_and_test
     permissions:
-      contents: wtite
+      contents: write
       packages: write
       id-token: write
 
