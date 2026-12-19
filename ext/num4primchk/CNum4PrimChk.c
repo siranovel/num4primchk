@@ -84,29 +84,6 @@ static bool CNum4PrimChk_doTrialWheel(int n)
     }    
     return true;
 }
-// ASK素数判定法
-static bool CNum4PrimChk_doTrialAKS(int n)
-{
-    int a;
-
-    // step 1
-    if(isPerfectPower(n)) return false;
-    // step 2
-    int r = enoughOrderModulo(n);
-    // step 3
-    for(a = 2; a <= 5; a++) {
-        if(0 == (n % a)) return false;
-    }
-    // step 4
-    if(n <= r) return true;
-    // step 5
-    int w = sqrt(tortient(r)) * log(n) + 1;
-    for(a = 1; a <= w; a++) {
-        if(!isCongruent(a, n, r)) return false;
-    }
-    // step 6
-    return true;
-}
 // フェルマーテスト
 static bool CNum4PrimChk_doTrialFermat(int n)
 {
